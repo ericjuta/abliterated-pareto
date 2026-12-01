@@ -1,6 +1,20 @@
 # Documentation Index
 
-This documentation set follows the [Diataxis](https://diataxis.fr) framework. Each document serves one purpose and belongs to one quadrant.
+This documentation set follows the [Diataxis](https://diataxis.fr) framework. Choose a section based on what you need to do.
+
+## Tutorials
+
+Hands-on guided lessons for learning the explorer step by step.
+
+- [Tutorial: Your First Pareto Evaluation](tutorials/first-pareto-evaluation.md)
+
+## How-to Guides
+
+Task-oriented procedures for specific operational and engineering goals.
+
+- [How to Add or Update a Provider Route](how-to/add-or-update-a-route.md)
+- [How to Simulate Workloads and Reasoning Costs](how-to/simulate-workload-and-reasoning-costs.md)
+- [How to Build, Run, and Deploy](how-to/build-and-deploy.md)
 
 ## Reference
 

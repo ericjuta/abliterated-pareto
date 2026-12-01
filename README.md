@@ -4,46 +4,30 @@ Interactive four-axis Pareto frontier explorer for hosted abliterated and uncens
 
 Live site: [https://abliteratedpareto.pplx.app](https://abliteratedpareto.pplx.app)
 
-## What this app solves
+## Overview
 
-Hosted uncensored API pricing and telemetry are fragmented across pay-as-you-go endpoints, weekly input-cap subscriptions, credit-multiplier plans, and vendor-operated benchmarks. This explorer places 24 hosted routes on a single interactive frontier so you can filter out unverified claims, stress-test reasoning-token multipliers, and inspect per-route caveats before committing workload spend.
+Hosted uncensored API pricing and telemetry span pay-as-you-go endpoints, flat weekly input-cap subscriptions, credit-multiplier plans, and vendor-operated benchmarks. This explorer places 24 hosted routes across 7 model families (`2026-12-01` snapshot) on a single client-side Pareto frontier with custom SVG plotting, reasoning-token workload simulation, route comparison, and 40-column CSV export. By default, `caution`, `failing`, and KYB-`gated` routes (including `on_hold` endpoints) are hidden, and `failing` or `on_hold` routes are excluded from dominating active routes.
 
-## Key capabilities
+## Documentation
 
-- Four-axis Pareto evaluation across Quality, Speed (`tok/s`), Concurrency, and Cost (`$/1M` blended or monthly workload spend).
-- Quality axis switcher across OpenUncensored, Cleus 179-task overall, Cleus Coding (`98` hidden tests), and GPQA Diamond.
-- Speed verification toggle comparing verified 72-hour RedRouter telemetry against self-reported provider speeds.
-- Workload simulator with daily input volume, output ratio, and a `1.0x` to `6.0x` reasoning token multiplier that preserves flat weekly input-cap subscription math.
-- Availability and trust filters that hide `On hold` and `Failing` routes by default and prevent them from dominating active Pareto routes.
-- Route Inspector, side-by-side Compare strip, Methodology and benchmark caveats dialog, and CSV export.
+Documentation lives in [`docs/`](docs/README.md) and is organized using the [Diataxis](https://diataxis.fr) framework:
 
-## Repository layout
+| Quadrant | Start here |
+| --- | --- |
+| **Tutorial** (learn by doing) | [Your First Pareto Evaluation](docs/tutorials/first-pareto-evaluation.md) |
+| **How-to Guides** (solve a task) | [Build, Run, and Deploy](docs/how-to/build-and-deploy.md) · [Simulate Workloads and Reasoning Costs](docs/how-to/simulate-workload-and-reasoning-costs.md) · [Add or Update a Provider Route](docs/how-to/add-or-update-a-route.md) |
+| **Reference** (look up specs) | [Data Schema](docs/reference/data-schema.md) · [Pareto & Scoring API](docs/reference/pareto-and-scoring-api.md) · [CSV Export, UI Controls & Runtime](docs/reference/csv-export-and-ui-controls.md) |
+| **Explanation** (understand why) | [Pareto Frontier & Normalization](docs/explanation/pareto-frontier-and-normalization.md) · [Benchmark Provenance & Billing Trade-offs](docs/explanation/benchmark-provenance-and-caveats.md) · [Client-Side Architecture & Static Delivery](docs/explanation/architecture-and-static-delivery.md) |
 
-- `client/`: React 18, TypeScript, Tailwind CSS, Recharts, and Radix UI frontend (`client/src/data/paretoData.ts`, `client/src/lib/pareto.ts`, `client/src/pages/Home.tsx`).
-- `server/`: Express static and Vite dev server wrapper (`server/index.ts`, `server/static.ts`).
-- `shared/`: Shared schema definitions (`shared/schema.ts`).
-- `script/build.ts`: Production build script producing static client assets in `dist/public` and server bundle in `dist/index.cjs`.
+## Repository map
 
-## Local development
+- `client/`: React 18, TypeScript, Tailwind CSS, Radix UI, and custom SVG scatter plot (`client/src/data/paretoData.ts`, `client/src/lib/pareto.ts`, `client/src/lib/csvExport.ts`, `client/src/pages/Home.tsx`, `client/src/components/ParetoScatterChart.tsx`).
+- `server/`: Express static file and Vite dev server wrapper (`server/index.ts`, `server/static.ts`, `server/vite.ts`).
+- `shared/`: Shared Drizzle/Zod schema definitions (`shared/schema.ts`).
+- `script/build.ts`: Production build script producing static assets in `dist/public/` and server bundle in `dist/index.cjs`.
+- `docs/`: Diataxis documentation suite.
 
-Requires Node.js 20+.
-
-```bash
-npm ci
-npm run dev
-```
-
-Type-check and build for production:
-
-```bash
-npm run check
-npm run build
-npm start
-```
-
-The static bundle written to `dist/public/` can be deployed directly to any static host.
-
-## Data snapshot and sources
+## Data snapshot and primary sources
 
 Dataset snapshot date: `2026-12-01` (`client/src/data/paretoData.ts`).
 
